@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi Nayak | Cloud, DevOps & Applied AI Systems</title>
+  <meta name="description" content="Graduate Systems & Infrastructure Portfolio of Ravi Nayak, M.S. Information Technology candidate at the University of Cincinnati." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F8F7F4',
+            surface: '#FFFFFF',
+            subtle: '#F1EFEA',
+            ink: '#1C1D1B',
+            muted: '#575854',
+            hairline: '#E5E3DD',
+            sage: {
+              DEFAULT: '#3B5B50',
+              dark: '#2D473E',
+              tint: '#EEF3F0',
+            },
+            bronze: {
+              DEFAULT: '#9A6347',
+              tint: '#F6EFEA',
+            }
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #1C1D1B;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .card-hairline {
+      background: #FFFFFF;
+      border: 1px solid #E5E3DD;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hairline:hover {
+      border-color: #3B5B50;
+      box-shadow: 0 8px 24px -12px rgba(28, 29, 27, 0.08);
+    }
+    .tag-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      background: #F8F7F4;
+      border: 1px solid #E5E3DD;
+      color: #464844;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.375rem;
+    }
+    .nav-blur {
+      background: rgba(248, 247, 244, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="selection:bg-sage-tint selection:text-sage-dark">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 nav-blur border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-2 h-2 rounded-full bg-sage"></span>
+        <span class="font-editorial text-xl tracking-tight font-medium text-ink">Ravi Nayak</span>
+        <span class="hidden sm:inline-block font-mono text-[11px] text-muted border border-hairline bg-surface px-2 py-0.5 rounded">MSIT '27</span>
+      </a>
+      <nav class="flex items-center gap-6 text-sm text-muted">
+        <a href="#systems" class="hover:text-ink transition-colors">Systems</a>
+        <a href="#homelab" class="hover:text-ink transition-colors">Homelab</a>
+        <a href="#experience" class="hover:text-ink transition-colors">Experience</a>
+        <button onclick="openContactDrawer()" class="px-3.5 py-1.5 rounded-lg bg-sage text-white text-xs font-medium hover:bg-sage-dark transition-colors">
+          Contact
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-6">
+
+    <!-- Hero & Graduate Dossier -->
+    <section class="py-14 md:py-20 border-b border-hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-tint border border-sage/20 text-sage text-xs font-mono">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+            M.S. Information Technology Candidate, Apr 2027
+          </div>
+          <h1 class="font-editorial text-4xl sm:text-5xl leading-[1.12] tracking-tight text-ink">
+            Designing resilient cloud infrastructure, GitOps delivery pipelines, and applied AI systems.
+          </h1>
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+            Graduate researcher and DevOps engineer at the University of Cincinnati (4.0 GPA). Across five engineering internships at Terran Orbital (Lockheed Martin), Amend Consulting, Esri, and Kroger (84.51°), I have automated multi-cluster Kubernetes workflows, built zero-exposed-port infrastructure, and deployed production ML pipelines.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#systems" class="px-4 py-2.5 rounded-lg bg-sage text-white text-sm font-medium hover:bg-sage-dark transition-colors">
+              Explore Systems &amp; Architectures
+            </a>
+            <a href="https://github.com/ravinayakk?tab=repositories" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-surface border border-hairline text-ink text-sm font-medium hover:border-sage transition-colors">
+              GitHub ↗
+            </a>
+            <a href="https://www.linkedin.com/in/ravi-nayak-110089181/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-surface border border-hairline text-ink text-sm font-medium hover:border-sage transition-colors">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Graduate Dossier Card -->
+        <aside class="lg:col-span-5 card-hairline rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-hairline pb-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Academic Dossier</p>
+              <p class="font-editorial text-xl text-ink mt-0.5">University of Cincinnati</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-bronze-tint text-bronze border border-bronze/20">U.S. Citizen</span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between gap-4">
+              <span class="text-muted">M.S. Information Technology</span>
+              <span class="font-mono text-xs text-ink font-medium">4.0 / 4.0 GPA</span>
+            </div>
+            <div class="flex justify-between gap-4">
+              <span class="text-muted">B.S. Information Technology</span>
+              <span class="font-mono text-xs text-ink font-medium">3.8 / 4.0 GPA</span>
+            </div>
+            <div class="flex justify-between gap-4">
+              <span class="text-muted">Focus</span>
+              <span class="text-ink text-right">Software App Dev &amp; Cloud Ops</span>
+            </div>
+            <div class="flex justify-between gap-4">
+              <span class="text-muted">Availability</span>
+              <span class="text-sage font-medium text-right">Open to Relocation</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-hairline">
+            <div class="p-3 rounded-xl bg-paper border border-hairline">
+              <p class="font-editorial text-2xl text-ink">80%</p>
+              <p class="font-mono text-[10px] text-muted mt-0.5">Deploy Time Cut</p>
+            </div>
+            <div class="p-3 rounded-xl bg-paper border border-hairline">
+              <p class="font-editorial text-2xl text-ink">$100K</p>
+              <p class="font-mono text-[10px] text-muted mt-0.5">Compute Saved</p>
+            </div>
+            <div class="p-3 rounded-xl bg-paper border border-hairline">
+              <p class="font-editorial text-2xl text-ink">5×</p>
+              <p class="font-mono text-[10px] text-muted mt-0.5">Internships</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Selected Systems & Research Projects -->
+    <section id="systems" class="py-16 border-b border-hairline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-sage mb-1.5">Selected Systems &amp; Capstone</p>
+          <h2 class="font-editorial text-3xl text-ink">Architecture &amp; Engineering Work</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="filter-bar">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-sage text-white">All Systems</button>
+          <button data-filter="cloud" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface border border-hairline text-muted hover:text-ink">Cloud &amp; Net</button>
+          <button data-filter="homelab" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface border border-hairline text-muted hover:text-ink">Bare-Metal</button>
+          <button data-filter="ai" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface border border-hairline text-muted hover:text-ink">Applied AI</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Bare-Metal Proxmox Homelab Inspector -->
+    <section id="homelab" class="py-16 border-b border-hairline">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-wider text-bronze mb-1.5">Self-Hosted Infrastructure</p>
+        <h2 class="font-editorial text-3xl text-ink">Proxmox VE Bare-Metal Cluster</h2>
+        <p class="text-sm text-muted mt-2 max-w-2xl">
+          A three-node virtualization cluster built on repurposed enterprise laptops wired to a dedicated Netgear switch, backed by a 4-bay TerraMaster SATA SSD enclosure and encrypted remote access.
+        </p>
+      </div>
+
+      <div class="card-hairline rounded-2xl overflow-hidden">
+        <!-- Node Tabs -->
+        <div class="flex flex-wrap border-b border-hairline bg-subtle/60 px-4 pt-3 gap-2" id="homelab-tabs">
+          <!-- Populated by JS -->
+        </div>
+        <!-- Node Details -->
+        <div class="p-6 md:p-8" id="homelab-panel">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Stack Matrix -->
+    <section class="py-16 border-b border-hairline">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-wider text-sage mb-1.5">Capabilities</p>
+        <h2 class="font-editorial text-3xl text-ink">Technical Stack</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card-hairline rounded-2xl p-6 space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sage">Cloud, GitOps &amp; Containers</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag-pill">AWS EKS / EBS / EFS</span>
+            <span class="tag-pill">IAM / IRSA</span>
+            <span class="tag-pill">Secrets Manager</span>
+            <span class="tag-pill">Route53</span>
+            <span class="tag-pill">Terraform</span>
+            <span class="tag-pill">FluxCD</span>
+            <span class="tag-pill">Kustomize</span>
+            <span class="tag-pill">Kubernetes</span>
+            <span class="tag-pill">Docker</span>
+            <span class="tag-pill">GitLab CI/CD</span>
+            <span class="tag-pill">GitHub Actions</span>
+            <span class="tag-pill">Azure DevOps</span>
+          </div>
+        </div>
+        <div class="card-hairline rounded-2xl p-6 space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-bronze">Virtualization, Net &amp; Observability</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag-pill">Proxmox VE</span>
+            <span class="tag-pill">Linux (RHEL / Ubuntu)</span>
+            <span class="tag-pill">Windows Server</span>
+            <span class="tag-pill">WireGuard</span>
+            <span class="tag-pill">AWS SSM</span>
+            <span class="tag-pill">Grafana</span>
+            <span class="tag-pill">Harbor Registry</span>
+            <span class="tag-pill">Power BI</span>
+            <span class="tag-pill">ZFS / SATA DAS</span>
+          </div>
+        </div>
+        <div class="card-hairline rounded-2xl p-6 space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sage">Languages &amp; Data / AI Systems</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">PySpark</span>
+            <span class="tag-pill">SQL</span>
+            <span class="tag-pill">Java / Spring Boot</span>
+            <span class="tag-pill">C# / JavaFX</span>
+            <span class="tag-pill">JavaScript</span>
+            <span class="tag-pill">Bash / PowerShell</span>
+            <span class="tag-pill">YAML</span>
+            <span class="tag-pill">Databricks</span>
+            <span class="tag-pill">scikit-learn</span>
+            <span class="tag-pill">Google OR-Tools</span>
+            <span class="tag-pill">n8n Agents</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Experience Timeline -->
+    <section id="experience" class="py-16 border-b border-hairline">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-wider text-sage mb-1.5">Industry Track Record</p>
+        <h2 class="font-editorial text-3xl text-ink">Engineering Experience</h2>
+      </div>
+      <div id="experience-list" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Footer Contact Banner -->
+    <section class="py-16">
+      <div class="card-hairline rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <p class="font-mono text-xs uppercase tracking-wider text-sage">Open to Relocation</p>
+          <h2 class="font-editorial text-3xl text-ink">Let's connect on infrastructure, DevOps, or platform engineering.</h2>
+          <p class="text-sm text-muted">
+            Reach out directly at <span class="font-mono text-ink">nayakravi743@gmail.com</span> or <span class="font-mono text-ink">513-282-5731</span>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openContactDrawer()" class="px-5 py-2.5 rounded-lg bg-sage text-white text-sm font-medium hover:bg-sage-dark transition-colors">
+            Open Contact Card
+          </button>
+          <a href="https://github.com/ravinayakk?tab=repositories" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-paper border border-hairline text-ink text-sm font-medium hover:border-sage transition-colors">
+            GitHub Repositories ↗
+          </a>
+        </div>
+      </div>
+      <footer class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-muted font-mono gap-2">
+        <span>Ravi Nayak, Cincinnati, OH (Open to Relocation)</span>
+        <span>Built for GitHub Pages &amp; Cloudflare Pages</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Architecture Modal -->
+  <div id="arch-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-xs p-4" onclick="closeArchModal(event)">
+    <div class="bg-surface border border-hairline rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-hairline pb-4">
+        <div>
+          <p id="modal-category" class="font-mono text-xs uppercase tracking-wider text-sage"></p>
+          <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl text-ink mt-1"></h3>
+        </div>
+        <button onclick="closeArchModal()" class="p-2 rounded-lg border border-hairline text-muted hover:text-ink hover:bg-paper transition-colors font-mono text-xs">
+          ESC / Close
+        </button>
+      </div>
+      <div class="mt-6 space-y-6">
+        <div id="modal-diagram" class="p-4 rounded-xl bg-paper border border-hairline overflow-x-auto"></div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-muted mb-2">System Design &amp; Trade-offs</h4>
+          <p id="modal-details" class="text-sm text-ink leading-relaxed"></p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="modal-highlights"></div>
+        <div class="pt-4 border-t border-hairline flex items-center justify-between">
+          <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+          <a id="modal-github" href="https://github.com/ravinayakk?tab=repositories" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-sage text-white text-xs font-mono hover:bg-sage-dark transition-colors shrink-0">
+            View on GitHub ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Slide-Over Drawer -->
+  <div id="contact-drawer" class="fixed inset-0 z-50 hidden justify-end bg-ink/40 backdrop-blur-xs" onclick="closeContactDrawer(event)">
+    <div class="bg-surface border-l border-hairline w-full max-w-md h-full overflow-y-auto p-6 md:p-8 flex flex-col justify-between shadow-2xl" onclick="event.stopPropagation()">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between border-b border-hairline pb-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider text-sage">Direct Contact</p>
+            <h3 class="font-editorial text-2xl text-ink mt-0.5">Ravi Nayak</h3>
+          </div>
+          <button onclick="closeContactDrawer()" class="px-3 py-1.5 rounded-lg border border-hairline text-xs font-mono text-muted hover:text-ink">
+            Close
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl bg-paper border border-hairline flex items-center justify-between gap-3">
+            <div>
+              <p class="font-mono text-[11px] text-muted">Email</p>
+              <a href="mailto:nayakravi743@gmail.com" class="text-sm font-medium text-ink hover:text-sage">nayakravi743@gmail.com</a>
+            </div>
+            <button onclick="copyText('nayakravi743@gmail.com', this)" class="px-2.5 py-1 rounded bg-surface border border-hairline font-mono text-[11px] text-muted hover:text-ink">
+              Copy
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-paper border border-hairline flex items-center justify-between gap-3">
+            <div>
+              <p class="font-mono text-[11px] text-muted">Phone</p>
+              <a href="tel:5132825731" class="text-sm font-medium text-ink hover:text-sage">513-282-5731</a>
+            </div>
+            <button onclick="copyText('513-282-5731', this)" class="px-2.5 py-1 rounded bg-surface border border-hairline font-mono text-[11px] text-muted hover:text-ink">
+              Copy
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-paper border border-hairline flex items-center justify-between gap-3">
+            <div>
+              <p class="font-mono text-[11px] text-muted">Location</p>
+              <p class="text-sm font-medium text-sage">Open to Relocation</p>
+            </div>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-sage-tint text-sage">U.S. Citizen</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <a href="https://www.linkedin.com/in/ravi-nayak-110089181/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-paper border border-hairline text-center text-xs font-mono text-ink hover:border-sage transition-colors">
+              LinkedIn Profile ↗
+            </a>
+            <a href="https://github.com/ravinayakk?tab=repositories" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-paper border border-hairline text-center text-xs font-mono text-ink hover:border-sage transition-colors">
+              GitHub Repos ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Mailto Composer -->
+        <form onsubmit="sendQuickEmail(event)" class="space-y-3 pt-4 border-t border-hairline">
+          <p class="font-mono text-xs uppercase tracking-wider text-muted">Quick Note</p>
+          <input type="text" id="msg-subject" required placeholder="Subject (e.g., DevOps / Cloud Role)" class="w-full px-3.5 py-2 rounded-lg bg-paper border border-hairline text-sm text-ink focus:outline-hidden focus:border-sage" />
+          <textarea id="msg-body" rows="4" required placeholder="Write a brief message to open in your default mail client..." class="w-full px-3.5 py-2 rounded-lg bg-paper border border-hairline text-sm text-ink focus:outline-hidden focus:border-sage"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-sage text-white text-sm font-medium hover:bg-sage-dark transition-colors">
+            Compose Email to Ravi ↗
+          </button>
+        </form>
+      </div>
+
+      <p class="font-mono text-[11px] text-muted pt-6">
+        University of Cincinnati, M.S. Information Technology
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'ridevpn',
+        category: 'cloud',
+        categoryLabel: 'CLOUD & NETWORKING · CAPSTONE',
+        badge: 'Zero-Exposed-SSH Architecture',
+        title: 'RideVPN Encrypted Tunnel Platform',
+        summary: 'Full-stack VPN platform combining a Java Spring Boot control plane, PostgreSQL state store, and WireGuard server on AWS EC2 with a custom Windows desktop client bundling wireguard.exe and wintun.dll.',
+        details: 'Designed with strict zero-exposed-port security practices: SSH port 22 is completely closed on the EC2 security group, relying exclusively on AWS Systems Manager (SSM) Session Manager for administrative access and automated peer key provisioning.',
+        highlights: [
+          'AWS SSM Session Manager replaces public SSH access',
+          'Automated WireGuard keypair & peer IP allocation via Spring Boot',
+          'Native Windows client bundling Wintun virtual network adapter',
+          'PostgreSQL persistence for session auditing and peer lifecycle'
+        ],
+        tags: ['Java Spring Boot', 'WireGuard', 'AWS EC2', 'AWS SSM', 'PostgreSQL', 'Windows Wintun'],
+        github: 'https://github.com/ravinayakk?tab=repositories',
+        svg: `<svg viewBox="0 0 680 210" class="w-full h-auto font-mono text-[11px]" fill="none">
+          <rect x="16" y="45" width="165" height="120" rx="10" fill="#FFFFFF" stroke="#3B5B50" stroke-width="1.5"/>
+          <text x="30" y="72" fill="#3B5B50" font-weight="600">Windows Client</text>
+          <text x="30" y="94" fill="#575854">• Custom Desktop UI</text>
+          <text x="30" y="114" fill="#575854">• wireguard.exe</text>
+          <text x="30" y="134" fill="#575854">• wintun.dll Tunnel</text>
+
+          <line x1="181" y1="85" x2="265" y2="85" stroke="#3B5B50" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="190" y="76" fill="#3B5B50" font-size="9">UDP 51820</text>
+          <line x1="181" y1="130" x2="265" y2="130" stroke="#9A6347" stroke-width="1.5"/>
+          <text x="192" y="146" fill="#9A6347" font-size="9">HTTPS REST</text>
+
+          <rect x="265" y="25" width="215" height="160" rx="10" fill="#FFFFFF" stroke="#1C1D1B" stroke-width="1.5"/>
+          <text x="280" y="50" fill="#1C1D1B" font-weight="600">AWS EC2 (No Port 22)</text>
+          <rect x="280" y="64" width="185" height="44" rx="6" fill="#EEF3F0" stroke="#3B5B50"/>
+          <text x="290" y="84" fill="#1C1D1B">WireGuard VPN Daemon</text>
+          <text x="290" y="99" fill="#575854" font-size="9">wg0 interface &amp; NAT routing</text>
+
+          <rect x="280" y="120" width="185" height="50" rx="6" fill="#F6EFEA" stroke="#9A6347"/>
+          <text x="290" y="140" fill="#1C1D1B">Spring Boot Control API</text>
+          <text x="290" y="156" fill="#575854" font-size="9">Peer provisioning &amp; auth</text>
+
+          <line x1="480" y1="145" x2="530" y2="145" stroke="#575854" stroke-width="1.5"/>
+          <rect x="530" y="40" width="134" height="55" rx="8" fill="#FFFFFF" stroke="#9A6347" stroke-width="1.5"/>
+          <text x="542" y="64" fill="#9A6347" font-weight="600">AWS SSM</text>
+          <text x="542" y="81" fill="#575854" font-size="9">Zero-port admin shell</text>
+
+          <rect x="530" y="115" width="134" height="60" rx="8" fill="#FFFFFF" stroke="#3B5B50" stroke-width="1.5"/>
+          <text x="542" y="140" fill="#3B5B50" font-weight="600">PostgreSQL</text>
+          <text x="542" y="157" fill="#575854" font-size="9">Peers, keys &amp; logs</text>
+        </svg>`
+      },
+      {
+        id: 'proxmox-cluster',
+        category: 'homelab',
+        categoryLabel: 'BARE-METAL VIRTUALIZATION · INFRASTRUCTURE',
+        badge: '3-Node HA Cluster + SSD DAS',
+        title: 'Proxmox VE Homelab & Storage Fabric',
+        summary: 'Three-node bare-metal Proxmox VE cluster (node1-hp, node2-dell, node3-thinkpad) interconnected via dedicated switched Ethernet and backed by a 4-bay TerraMaster SATA SSD enclosure.',
+        details: 'Engineered as a physical testbed for Kubernetes clusters, self-hosted media automation (Jellyfin, Sonarr, Radarr), containerized microservices, and encrypted remote tunnel ingress without cloud egress fees.',
+        highlights: [
+          '3 bare-metal Linux hypervisor nodes joined in a unified Proxmox quorum',
+          '4-bay TerraMaster Direct Attached Storage populated with 2.5" SATA SSDs',
+          'Dedicated Netgear switching fabric isolated behind Eero gateway',
+          'Hosts containerized media stack and encrypted remote access endpoints'
+        ],
+        tags: ['Proxmox VE', 'Linux KVM/LXC', 'TerraMaster DAS', 'SATA SSD', 'Netgear Switch', 'Self-Hosted'],
+        github: 'https://github.com/ravinayakk?tab=repositories',
+        svg: `<svg viewBox="0 0 680 210" class="w-full h-auto font-mono text-[11px]" fill="none">
+          <rect x="20" y="20" width="640" height="44" rx="8" fill="#EEF3F0" stroke="#3B5B50" stroke-width="1.5"/>
+          <text x="36" y="46" fill="#3B5B50" font-weight="600">Eero Gateway &amp; Netgear Managed Gigabit Switch (Cluster Corosync &amp; VM Bridge)</text>
+
+          <line x1="125" y1="64" x2="125" y2="95" stroke="#3B5B50" stroke-width="1.5"/>
+          <line x1="340" y1="64" x2="340" y2="95" stroke="#3B5B50" stroke-width="1.5"/>
+          <line x1="555" y1="64" x2="555" y2="95" stroke="#3B5B50" stroke-width="1.5"/>
+
+          <rect x="25" y="95" width="200" height="95" rx="10" fill="#FFFFFF" stroke="#1C1D1B" stroke-width="1.5"/>
+          <text x="40" y="120" fill="#1C1D1B" font-weight="600">node1-hp (Primary)</text>
+          <text x="40" y="140" fill="#575854" font-size="10">HP ProBook Bare-Metal</text>
+          <text x="40" y="158" fill="#9A6347" font-size="10">Attached: 4-Bay SSD DAS</text>
+          <text x="40" y="175" fill="#575854" font-size="9">Jellyfin, Sonarr, Radarr</text>
+
+          <rect x="240" y="95" width="200" height="95" rx="10" fill="#FFFFFF" stroke="#1C1D1B" stroke-width="1.5"/>
+          <text x="255" y="120" fill="#1C1D1B" font-weight="600">node2-dell (Compute)</text>
+          <text x="255" y="140" fill="#575854" font-size="10">Dell Bare-Metal Node</text>
+          <text x="255" y="158" fill="#3B5B50" font-size="10">K8s / Docker Workloads</text>
+          <text x="255" y="175" fill="#575854" font-size="9">CI Runners &amp; Staging VMs</text>
+
+          <rect x="455" y="95" width="200" height="95" rx="10" fill="#FFFFFF" stroke="#1C1D1B" stroke-width="1.5"/>
+          <text x="470" y="120" fill="#1C1D1B" font-weight="600">node3-thinkpad (Quorum)</text>
+          <text x="470" y="140" fill="#575854" font-size="10">ThinkPad Bare-Metal</text>
+          <text x="470" y="158" fill="#3B5B50" font-size="10">Encrypted Tunnel Ingress</text>
+          <text x="470" y="175" fill="#575854" font-size="9">Monitoring &amp; Quorum Vote</text>
+        </svg>`
+      },
+      {
+        id: 'agentic-claims',
+        category: 'ai',
+        categoryLabel: 'AGENTIC AI · SAFETY & POLICY ENGINE',
+        badge: 'Multi-Agent Guardrails & HITL',
+        title: 'Autonomous Claims & Refund Triage System',
+        summary: 'Multi-agent orchestration workflow built in n8n integrating LLM reasoning, Telegram intake, prompt-injection guardrails, deterministic policy thresholds, and human-in-the-loop escalation.',
+        details: 'Evaluated for enterprise reliability: incoming damage claims pass through input sanitization and multimodal evidence checks before evaluating a deterministic $150 auto-approval boundary, routing edge cases to human specialists.',
+        highlights: [
+          'Prompt-injection guardrails isolate untrusted user text from tool execution',
+          'Deterministic $150 policy threshold prevents unauthorized payouts',
+          'Human-in-the-loop Telegram escalation queue for ambiguous claims',
+          'Structured JSON output parsing with full audit trail'
+        ],
+        tags: ['n8n Orchestration', 'Multi-Agent AI', 'Guardrails', 'Telegram Bot API', 'Policy Engine'],
+        github: 'https://github.com/ravinayakk?tab=repositories',
+        svg: `<svg viewBox="0 0 680 200" class="w-full h-auto font-mono text-[11px]" fill="none">
+          <rect x="16" y="65" width="120" height="70" rx="8" fill="#FFFFFF" stroke="#1C1D1B" stroke-width="1.5"/>
+          <text x="28" y="95" fill="#1C1D1B" font-weight="600">Telegram Intake</text>
+          <text x="28" y="114" fill="#575854" font-size="9">Claim + Photo</text>
+
+          <line x1="136" y1="100" x2="176" y2="100" stroke="#3B5B50" stroke-width="1.5"/>
+          <rect x="176" y="65" width="135" height="70" rx="8" fill="#F6EFEA" stroke="#9A6347" stroke-width="1.5"/>
+          <text x="188" y="95" fill="#9A6347" font-weight="600">Guardrail Filter</text>
+          <text x="188" y="114" fill="#575854" font-size="9">Injection &amp; PII Check</text>
+
+          <line x1="311" y1="100" x2="351" y2="100" stroke="#3B5B50" stroke-width="1.5"/>
+          <rect x="351" y="55" width="145" height="90" rx="8" fill="#EEF3F0" stroke="#3B5B50" stroke-width="1.5"/>
+          <text x="363" y="85" fill="#3B5B50" font-weight="600">n8n Triage Agent</text>
+          <text x="363" y="104" fill="#575854" font-size="9">Order &amp; Image Verify</text>
+          <text x="363" y="122" fill="#1C1D1B" font-size="9">Rule: Amount &lt;= $150</text>
+
+          <line x1="496" y1="80" x2="536" y2="55" stroke="#3B5B50" stroke-width="1.5"/>
+          <line x1="496" y1="120" x2="536" y2="145" stroke="#9A6347" stroke-width="1.5"/>
+
+          <rect x="536" y="25" width="128" height="55" rx="8" fill="#FFFFFF" stroke="#3B5B50" stroke-width="1.5"/>
+          <text x="548" y="50" fill="#3B5B50" font-weight="600">Auto-Approve</text>
+          <text x="548" y="66" fill="#575854" font-size="9">&lt;= $150 Verified</text>
+
+          <rect x="536" y="120" width="128" height="55" rx="8" fill="#FFFFFF" stroke="#9A6347" stroke-width="1.5"/>
+          <text x="548" y="145" fill="#9A6347" font-weight="600">HITL Escalation</text>
+          <text x="548" y="161" fill="#575854" font-size="9">&gt; $150 or Flagged</text>
+        </svg>`
+      },
+      {
+        id: 'cli-resume',
+        category: 'ai',
+        categoryLabel: 'DEVELOPER TOOLING · AUTOMATION',
+        badge: 'Structured LLM-to-PDF Pipeline',
+        title: 'AI-Powered CLI Resume Compiler',
+        summary: 'Command-line engineering tool built in Python integrating the Gemini API and WeasyPrint to parse job descriptions, tailor technical bullet emphasis, and compile deterministic, ATS-clean PDFs.',
+        details: 'Replaces manual document formatting with a version-controlled YAML/JSON base profile compiled through strict schema prompts into semantic HTML/CSS and rendered headlessly via WeasyPrint.',
+        highlights: [
+          'Version-controlled master experience schema in Git',
+          'Role-aware keyword alignment via Gemini structured generation',
+          'Deterministic typography and page-budget enforcement via WeasyPrint',
+          'Single-command CLI execution on macOS Unix terminal'
+        ],
+        tags: ['Python', 'Gemini API', 'WeasyPrint', 'HTML/CSS Print', 'CLI Tooling'],
+        github: 'https://github.com/ravinayakk?tab=repositories',
+        svg: `<svg viewBox="0 0 680 180" class="w-full h-auto font-mono text-[11px]" fill="none">
+          <rect x="20" y="55" width="140" height="70" rx="8" fill="#FFFFFF" stroke="#1C1D1B" stroke-width="1.5"/>
+          <text x="34" y="85" fill="#1C1D1B" font-weight="600">CLI Input</text>
+          <text x="34" y="104" fill="#575854" font-size="9">Base Profile + JD</text>
+
+          <line x1="160" y1="90" x2="205" y2="90" stroke="#3B5B50" stroke-width="1.5"/>
+          <rect x="205" y="55" width="145" height="70" rx="8" fill="#EEF3F0" stroke="#3B5B50" stroke-width="1.5"/>
+          <text x="219" y="85" fill="#3B5B50" font-weight="600">Gemini API</text>
+          <text x="219" y="104" fill="#575854" font-size="9">Structured Tailoring</text>
+
+          <line x1="350" y1="90" x2="395" y2="90" stroke="#3B5B50" stroke-width="1.5"/>
+          <rect x="395" y="55" width="130" height="70" rx="8" fill="#F6EFEA" stroke="#9A6347" stroke-width="1.5"/>
+          <text x="409" y="85" fill="#9A6347" font-weight="600">WeasyPrint</text>
+          <text x="409" y="104" fill="#575854" font-size="9">CSS Paged Media</text>
+
+          <line x1="525" y1="90" x2="565" y2="90" stroke="#3B5B50" stroke-width="1.5"/>
+          <rect x="565" y="55" width="95" height="70" rx="8" fill="#FFFFFF" stroke="#3B5B50" stroke-width="1.5"/>
+          <text x="580" y="85" fill="#1C1D1B" font-weight="600">PDF Out</text>
+          <text x="580" y="104" fill="#575854" font-size="9">1-Page ATS</text>
+        </svg>`
+      }
+    ];
+
+    const HOMELAB_NODES = [
+      {
+        id: 'topology',
+        label: 'Cluster Topology',
+        role: 'Unified Proxmox VE Quorum & Storage Fabric',
+        hardware: '3× Bare-Metal Linux Laptops + Netgear Switch + TerraMaster 4-Bay DAS',
+        os: 'Proxmox VE 8.x (Debian Bookworm Kernel)',
+        storage: '4-Bay SATA SSD Array (ZFS / LVM-Thin) + Local NVMe Boot',
+        workloads: [
+          'Three physical laptops (HP ProBook, Dell, ThinkPad) clustered over wired Gigabit Ethernet for high-availability quorum',
+          'Zero-trust encrypted tunnel ingress allowing remote cluster administration without port forwarding',
+          'Dedicated storage tier separating VM/LXC boot disks from bulk media and container volumes'
+        ]
+      },
+      {
+        id: 'node1',
+        label: 'node1-hp',
+        role: 'Primary Compute & Storage Controller',
+        hardware: 'HP ProBook (Bare-Metal Hypervisor)',
+        os: 'Proxmox VE · Wired GbE via Netgear Switch',
+        storage: 'Direct USB-C / USB 3.2 Gen2 link to 4-Bay TerraMaster SATA SSD DAS',
+        workloads: [
+          'Hosts media streaming and automation pipeline (Jellyfin, Sonarr, Radarr, qBittorrent)',
+          'Manages block storage mounts from the 4-bay SSD enclosure',
+          'Runs core LXC container templates and snapshot backups'
+        ]
+      },
+      {
+        id: 'node2',
+        label: 'node2-dell',
+        role: 'Container & Kubernetes Sandbox Node',
+        hardware: 'Dell Enterprise Laptop (Bare-Metal Hypervisor)',
+        os: 'Proxmox VE · Wired GbE via Netgear Switch',
+        storage: 'Local SSD + Shared NFS/SMB Storage Mounts',
+        workloads: [
+          'Runs lightweight Linux VMs for Docker Compose and local Kubernetes testing',
+          'Executes self-hosted GitHub/GitLab CI runners and automated build validation',
+          'Isolates staging networks for infrastructure-as-code experiments'
+        ]
+      },
+      {
+        id: 'node3',
+        label: 'node3-thinkpad',
+        role: 'Quorum Witness, Observability & Tunnel Edge',
+        hardware: 'Lenovo ThinkPad (Bare-Metal Hypervisor)',
+        os: 'Proxmox VE · Wired GbE via Netgear Switch',
+        storage: 'Local NVMe SSD',
+        workloads: [
+          'Maintains 3-node Proxmox cluster quorum integrity alongside built-in battery UPS resilience',
+          'Hosts encrypted tunnel endpoints for secure remote access from macOS workstation',
+          'Runs lightweight telemetry and uptime checks across cluster nodes'
+        ]
+      },
+      {
+        id: 'storage',
+        label: 'TerraMaster 4-Bay DAS',
+        role: 'High-Throughput Solid-State Storage Tier',
+        hardware: 'Diskless 4-Bay TerraMaster Enclosure + 2.5-inch SATA SSDs',
+        os: 'Hardware RAID / ZFS Pool attached to node1-hp',
+        storage: 'All-Flash SATA SSD Array (Silent, Low-Power, High IOPS)',
+        workloads: [
+          'Eliminates spinning-disk noise and latency inside an apartment homelab footprint',
+          'Stores media libraries, ISO repositories, and container persistent volumes',
+          'Supports rapid VM snapshot cloning and automated backup retention'
+        ]
+      }
+    ];
+
+    const EXPERIENCE = [
+      {
+        company: 'Terran Orbital (Lockheed Martin)',
+        role: 'DevOps Engineer Intern',
+        period: 'Jun 2026 - Aug 2026',
+        location: 'Irvine, CA',
+        metric: '80% Faster Deploys',
+        bullets: [
+          'Cut manual deployment time by 80% by migrating legacy workflows to GitLab CI/CD and GitOps using FluxCD and Kustomize across Lockheed Martin-managed AWS infrastructure.',
+          'Eliminated 30% of deployment-related networking issues by building an automated CI/CD pre-merge validation framework (shell scripting, kubectl, jq) across multi-environment Kubernetes clusters.',
+          'Standardized deployments for 15+ microservices across dev, staging, and production by leading an AWS EKS migration using Kustomize base and overlay patterns.',
+          'Owned a mission-critical application deployment lifecycle from Dockerfile authoring and security scanning through production release on AWS GovCloud via FluxCD.'
+        ]
+      },
+      {
+        company: 'Amend Consulting',
+        role: 'Data Science Intern',
+        period: 'Jan 2026 - May 2026',
+        location: 'Cincinnati, OH',
+        metric: '50% Faster Runtime',
+        bullets: [
+          'Built and maintained predictive modeling pipelines in Python (pandas, NumPy, scikit-learn) against SQL-hosted datasets to improve operational decision-making.',
+          'Engineered reusable statistical modeling and analytics workflows that cut model runtime by 50% while partnering directly with client stakeholders.',
+          'Redesigned linear programming optimization models using Google OR-Tools in Python, integrating ML model outputs with SQL-driven data pipelines.'
+        ]
+      },
+      {
+        company: 'Esri',
+        role: 'Systems Engineer Intern',
+        period: 'May 2025 - Aug 2025',
+        location: 'Redlands, CA',
+        metric: '20+ Global Clients',
+        bullets: [
+          'Consolidated duplicate per-language workflow definitions across 20+ global clients by designing parameterized, matrix-strategy GitHub Actions templates for Python and Java.',
+          'Built Power BI cloud resource spend dashboards tracking active, idle, and newly provisioned VM usage to surface underutilized infrastructure across departments.',
+          'Eliminated recurring build setup failures by containerizing undocumented VM-level dependencies into version-controlled Docker images.'
+        ]
+      },
+      {
+        company: 'Kroger (84.51°)',
+        role: 'AI Platform Engineer Intern',
+        period: 'May 2024 - Aug 2024',
+        location: 'Cincinnati, OH',
+        metric: '$100,000 Saved',
+        bullets: [
+          'Delivered $100,000 in cost savings by establishing model monitoring and logging systems to track Hadoop model performance and compute efficiency.',
+          'Supported implementation and optimization of an AI/ML recommendation engine analyzing customer and product interaction data.',
+          'Cut manual Databricks user and schema provisioning from 20 minutes to instant using Python, PySpark, and Terraform.'
+        ]
+      },
+      {
+        company: 'Kroger (84.51°)',
+        role: 'DevSecOps Engineer Intern',
+        period: 'Aug 2023 - Dec 2023',
+        location: 'Cincinnati, OH',
+        metric: '15% Faster CI/CD',
+        bullets: [
+          'Collaborated with 8 senior engineers to integrate automated quality gates, code reviews, and security checks into team workflows.',
+          'Increased test coverage by 10% and reduced production defects by 10% by integrating automated test suites into CI/CD pipelines.',
+          'Reduced deployment time by 15% across 12 pipelines by developing and maintaining GitHub Actions build and release workflows.'
+        ]
+      }
+    ];
+
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+      grid.innerHTML = items.map(p => `
+        <article class="card-hairline rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-sage">${p.categoryLabel}</p>
+              <span class="inline-block font-mono text-[11px] px-2.5 py-0.5 rounded bg-bronze-tint text-bronze border border-bronze/20">${p.badge}</span>
+            </div>
+            <h3 class="font-editorial text-2xl text-ink leading-snug">${p.title}</h3>
+            <p class="text-sm text-muted leading-relaxed">${p.summary}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${p.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+            <button onclick="openArchModal('${p.id}')" class="px-3.5 py-2 rounded-lg bg-sage-tint text-sage font-mono text-xs font-medium hover:bg-sage hover:text-white transition-colors">
+              Inspect Architecture →
+            </button>
+            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-muted hover:text-ink transition-colors">
+              GitHub Repo ↗
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderHomelab(activeId = 'topology') {
+      const tabs = document.getElementById('homelab-tabs');
+      const panel = document.getElementById('homelab-panel');
+      tabs.innerHTML = HOMELAB_NODES.map(n => {
+        const isActive = n.id === activeId;
+        return `
+          <button onclick="renderHomelab('${n.id}')" class="px-3.5 py-2 rounded-t-lg font-mono text-xs transition-colors border-t border-x ${
+            isActive
+              ? 'bg-surface text-sage border-hairline font-medium -mb-px'
+              : 'bg-transparent text-muted border-transparent hover:text-ink'
+          }">
+            ${n.label}
+          </button>
+        `;
+      }).join('');
+
+      const node = HOMELAB_NODES.find(n => n.id === activeId);
+      panel.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-bronze">Node Specification</p>
+              <h3 class="font-editorial text-2xl text-ink mt-0.5">${node.label}</h3>
+              <p class="text-sm text-sage font-medium mt-1">${node.role}</p>
+            </div>
+            <div class="space-y-2.5 text-xs border-t border-hairline pt-4">
+              <div>
+                <span class="font-mono text-muted block">Hardware</span>
+                <span class="text-ink font-medium">${node.hardware}</span>
+              </div>
+              <div>
+                <span class="font-mono text-muted block">Platform &amp; Network</span>
+                <span class="text-ink font-medium">${node.os}</span>
+              </div>
+              <div>
+                <span class="font-mono text-muted block">Storage Tier</span>
+                <span class="text-ink font-medium">${node.storage}</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 bg-paper border border-hairline rounded-xl p-5 space-y-3">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted">Active Workloads &amp; Topology Role</p>
+            <ul class="space-y-2.5 text-sm text-ink">
+              ${node.workloads.map(w => `
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sage mt-2 shrink-0"></span>
+                  <span class="leading-relaxed">${w}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExperience() {
+      const list = document.getElementById('experience-list');
+      list.innerHTML = EXPERIENCE.map(exp => `
+        <div class="card-hairline rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-hairline">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-editorial text-2xl text-ink">${exp.company}</h3>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-sage-tint text-sage border border-sage/20">${exp.metric}</span>
+              </div>
+              <p class="text-sm font-medium text-muted mt-0.5">${exp.role}</p>
+            </div>
+            <div class="sm:text-right font-mono text-xs text-muted">
+              <p class="text-ink">${exp.period}</p>
+              <p>${exp.location}</p>
+            </div>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-muted leading-relaxed">
+            ${exp.bullets.map(b => `
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-bronze mt-2 shrink-0"></span>
+                <span>${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('filter-bar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface border border-hairline text-muted hover:text-ink';
+      });
+      btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-sage text-white';
+      renderProjects(btn.dataset.filter);
+    });
+
+    function openArchModal(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-category').textContent = p.categoryLabel;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-diagram').innerHTML = p.svg;
+      document.getElementById('modal-details').textContent = p.details;
+      document.getElementById('modal-highlights').innerHTML = p.highlights.map(h => `
+        <div class="p-3 rounded-xl bg-paper border border-hairline text-xs text-ink flex items-start gap-2">
+          <span class="text-sage font-mono font-bold">+</span>
+          <span>${h}</span>
+        </div>
+      `).join('');
+      document.getElementById('modal-tags').innerHTML = p.tags.map(t => `<span class="tag-pill">${t}</span>`).join('');
+      document.getElementById('modal-github').href = p.github;
+
+      const modal = document.getElementById('arch-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeArchModal() {
+      const modal = document.getElementById('arch-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openContactDrawer() {
+      const drawer = document.getElementById('contact-drawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeContactDrawer() {
+      const drawer = document.getElementById('contact-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('text-sage', 'border-sage');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('text-sage', 'border-sage');
+      }, 1500);
+    }
+
+    function sendQuickEmail(e) {
+      e.preventDefault();
+      const subject = encodeURIComponent(document.getElementById('msg-subject').value);
+      const body = encodeURIComponent(document.getElementById('msg-body').value);
+      window.location.href = `mailto:nayakravi743@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeArchModal();
+        closeContactDrawer();
+      }
+    });
+
+    renderProjects();
+    renderHomelab();
+    renderExperience();
+  </script>
+</body>
+</html>
